@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teachers - Alpha E-School</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="school-logo-small">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h2 data-en="Alpha E-School" data-am="አልፋ ኢ-ትምህርት ቤት">Alpha E-School</h2>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span data-en="Dashboard" data-am="ዳሽቦርድ">Dashboard</span>
+            </a>
+            <a href="attendance.html" class="nav-item">
+                <i class="fas fa-clipboard-check"></i>
+                <span data-en="Attendance" data-am="መገኘት">Attendance</span>
+            </a>
+            <a href="students.html" class="nav-item">
+                <i class="fas fa-users"></i>
+                <span data-en="Students" data-am="ተማሪዎች">Students</span>
+            </a>
+            <a href="profile.html" class="nav-item">
+                <i class="fas fa-user"></i>
+                <span data-en="Profile" data-am="መገለጫ">Profile</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="btn btn-logout" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span data-en="Logout" data-am="ውጣ">Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <div class="top-bar-left">
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 id="pageTitle" data-en="Teachers Management" data-am="የመምህራን አስተዳደር">Teachers Management</h1>
+            </div>
+            <div class="top-bar-right">
+                <div class="clock">
+                    <i class="fas fa-clock"></i>
+                    <span id="currentTime">00:00:00</span>
+                </div>
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="lang-toggle" id="langToggle">
+                    <i class="fas fa-language"></i>
+                    <span id="currentLang">EN</span>
+                </button>
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=User&background=4A90E2&color=fff" alt="User" id="userAvatar">
+                    <span id="userName">User</span>
+                </div>
+            </div>
+        </header>
+
+      
+    <!-- Notification Toast -->
+    <div id="notification" class="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationText">Notification</span>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/teachers.js"></script>
+</body>
+</html>

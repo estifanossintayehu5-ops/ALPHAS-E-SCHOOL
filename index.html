@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alpha E-School - Login</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="login-page">
+    <!-- Loading Animation -->
+    <div id="loader" class="loader-container">
+        <div class="loader"></div>
+        <p class="loader-text" data-en="Loading..." data-am="በመጫን ላይ...">Loading...</p>
+    </div>
+
+    <!-- Login Container -->
+    <div class="login-container">
+        <div class="login-box">
+            <!-- School Logo and Header -->
+            <div class="login-header">
+                <div class="school-logo">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h1 data-en="Alpha E-School" data-am="አልፋ ኢ-ትምህርት ቤት">Alpha E-School</h1>
+                <p class="subtitle" data-en="Online Attendance Control System" data-am="የመገኘት ቁጥጥር ስርዓት">Online Attendance Control System</p>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="username">
+                        <i class="fas fa-user"></i>
+                        <span data-en="Username" data-am="የተጠቃሚ ስም">Username</span>
+                    </label>
+                    <input type="text" id="username" name="username" required placeholder="Enter username">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">
+                        <i class="fas fa-lock"></i>
+                        <span data-en="Password" data-am="የይለፍ ቃል">Password</span>
+                    </label>
+                    <input type="password" id="password" name="password" required placeholder="Enter password">
+                </div>
+                
+
+                <div class="form-group">
+                    <label for="role">
+                        <i class="fas fa-user-tag"></i>
+                        <span data-en="Login As" data-am="ይግቡ እንደ">Login As</span>
+                    </label>
+                    <select id="role" name="role" required>
+                        <option value="" data-en="Select Role" data-am="ሚና ይምረጡ">Select Role</option>
+                        <option value="admin" data-en="Admin" data-am="አስተዳዳሪ">Admin</option>
+                        <option value="teacher" data-en="Teacher" data-am="መምህር">Teacher</option>
+                        <option value="student" data-en="Student" data-am="ተማሪ">Student</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span data-en="Login" data-am="ግባ">Login</span>
+                </button>
+
+                <div class="demo-credentials">
+                    <p class="demo-title" data-en="Demo Credentials:" data-am="ናሙና መግቢያዎች:">Demo Credentials:</p>
+                    <small>Admin: admin / admin123</small><br>
+                    <small>Teacher: teacher1 / teacher123</small><br>
+                    <small>Student: student1 / student123</small>
+                </div>
+            </form>
+
+            <!-- Language Toggle -->
+            <div class="language-toggle">
+                <button id="langToggle" class="lang-btn">
+                    <i class="fas fa-language"></i>
+                    <span id="currentLang">EN</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="login-footer">
+            <p>&copy; 2026 Alpha Secondary School. All rights reserved.</p>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

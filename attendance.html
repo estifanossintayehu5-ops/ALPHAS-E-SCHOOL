@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance - Alpha E-School</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="school-logo-small">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h2 data-en="Alpha E-School" data-am="አልፋ ኢ-ትምህርት ቤት">Alpha E-School</h2>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span data-en="Dashboard" data-am="ዳሽቦርድ">Dashboard</span>
+            </a>
+            <a href="attendance.html" class="nav-item active">
+                <i class="fas fa-clipboard-check"></i>
+                <span data-en="Attendance" data-am="መገኘት">Attendance</span>
+            </a>
+            <a href="students.html" class="nav-item" id="studentsNav">
+                <i class="fas fa-users"></i>
+                <span data-en="Students" data-am="ተማሪዎች">Students</span>
+            </a>
+            <a href="teachers.html" class="nav-item" id="teachersNav">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <span data-en="Teachers" data-am="መምህራን">Teachers</span>
+            </a>
+            <a href="activities.html" class="nav-item" id="activitiesNav">
+                <i class="fas fa-tasks"></i>
+                <span data-en="Activities" data-am="እንቅስቃሴዎች">Activities</span>
+            </a>
+            <a href="profile.html" class="nav-item">
+                <i class="fas fa-user"></i>
+                <span data-en="Profile" data-am="መገለጫ">Profile</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="btn btn-logout" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span data-en="Logout" data-am="ውጣ">Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <div class="top-bar-left">
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 id="pageTitle" data-en="Attendance Management" data-am="የመገኘት አስተዳደር">Attendance Management</h1>
+            </div>
+            <div class="top-bar-right">
+                <div class="clock">
+                    <i class="fas fa-clock"></i>
+                    <span id="currentTime">00:00:00</span>
+                </div>
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="lang-toggle" id="langToggle">
+                    <i class="fas fa-language"></i>
+                    <span id="currentLang">EN</span>
+                </button>
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=User&background=4A90E2&color=fff" alt="User" id="userAvatar">
+                    <span id="userName">User</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Attendance Content -->
+        <div class="dashboard-content">
+            <!-- Teacher View: Mark Attendance -->
+            <div id="teacherAttendanceView" class="attendance-section" style="display: none;">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 data-en="Mark Attendance" data-am="መገኘት ምልክት ያድርጉ">Mark Attendance</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="attendance-filters">
+                            <div class="form-group">
+                                <label for="classSelect">
+                                    <i class="fas fa-chalkboard"></i>
+                                    <span data-en="Select Class" data-am="ክፍል ይምረጡ">Select Class</span>
+                                </label>
+                                <select id="classSelect" class="form-control">
+                                    <option value="">-- Select Class --</option>
+                                    <option value="Grade 9A">Grade 9A</option>
+                                    <option value="Grade 9B">Grade 9B</option>
+                                    <option value="Grade 10A">Grade 10A</option>
+                                    <option value="Grade 10B">Grade 10B</option>
+                                    <option value="Grade 11A">Grade 11A</option>
+                                    <option value="Grade 12A">Grade 12A</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="attendanceDate">
+                                    <i class="fas fa-calendar"></i>
+                                    <span data-en="Date" data-am="ቀን">Date</span>
+                                </label>
+                                <input type="date" id="attendanceDate" class="form-control">
+                            </div>
+                            <button class="btn btn-primary" id="loadStudentsBtn">
+                                <i class="fas fa-sync"></i>
+                                <span data-en="Load Students" data-am="ተማሪዎችን ጫን">Load Students</span>
+                            </button>
+                        </div>
+
+                        <div class="students-attendance-list" id="studentsAttendanceList">
+                            <!-- Students list will be loaded here -->
+                        </div>
+
+                        <div class="attendance-actions" id="attendanceActions" style="display: none;">
+                            <button class="btn btn-success" id="saveAttendanceBtn">
+                                <i class="fas fa-save"></i>
+                                <span data-en="Save Attendance" data-am="መገኘት አስቀምጥ">Save Attendance</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student View: View Attendance History -->
+            <div id="studentAttendanceView" class="attendance-section" style="display: none;">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 data-en="My Attendance History" data-am="የእኔ የመገኘት ታሪክ">My Attendance History</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="attendance-summary">
+                            <div class="summary-card present">
+                                <i class="fas fa-check-circle"></i>
+                                <div class="summary-info">
+                                    <h4 id="presentDays">0</h4>
+                                    <p data-en="Present Days" data-am="የተገኙ ቀናት">Present Days</p>
+                                </div>
+                            </div>
+                            <div class="summary-card absent">
+                                <i class="fas fa-times-circle"></i>
+                                <div class="summary-info">
+                                    <h4 id="absentDays">0</h4>
+                                    <p data-en="Absent Days" data-am="ያልተገኙ ቀናት">Absent Days</p>
+                                </div>
+                            </div>
+                            <div class="summary-card percentage">
+                                <i class="fas fa-chart-pie"></i>
+                                <div class="summary-info">
+                                    <h4 id="attendancePercentage">0%</h4>
+                                    <p data-en="Attendance Rate" data-am="የመገኘት መጠን">Attendance Rate</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="attendance-history-table">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th data-en="Date" data-am="ቀን">Date</th>
+                                        <th data-en="Class" data-am="ክፍል">Class</th>
+                                        <th data-en="Status" data-am="ሁኔታ">Status</th>
+                                        <th data-en="Marked By" data-am="የተመዘገበው በ">Marked By</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="attendanceHistoryBody">
+                                    <!-- Attendance history will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin View: Attendance Reports -->
+            <div id="adminAttendanceView" class="attendance-section" style="display: none;">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 data-en="Attendance Reports" data-am="የመገኘት ሪፖርቶች">Attendance Reports</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="report-filters">
+                            <div class="form-group">
+                                <label for="reportClass">
+                                    <i class="fas fa-chalkboard"></i>
+                                    <span data-en="Class" data-am="ክፍል">Class</span>
+                                </label>
+                                <select id="reportClass" class="form-control">
+                                    <option value="">All Classes</option>
+                                    <option value="Grade 9A">Grade 9A</option>
+                                    <option value="Grade 9B">Grade 9B</option>
+                                    <option value="Grade 10A">Grade 10A</option>
+                                    <option value="Grade 10B">Grade 10B</option>
+                                    <option value="Grade 11A">Grade 11A</option>
+                                    <option value="Grade 12A">Grade 12A</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="reportStartDate">
+                                    <i class="fas fa-calendar"></i>
+                                    <span data-en="From" data-am="ከ">From</span>
+                                </label>
+                                <input type="date" id="reportStartDate" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label for="reportEndDate">
+                                    <i class="fas fa-calendar"></i>
+                                    <span data-en="To" data-am="እስከ">To</span>
+                                </label>
+                                <input type="date" id="reportEndDate" class="form-control">
+                            </div>
+                            <button class="btn btn-primary" id="generateReportBtn">
+                                <i class="fas fa-chart-bar"></i>
+                                <span data-en="Generate Report" data-am="ሪፖርት ፍጠር">Generate Report</span>
+                            </button>
+                        </div>
+
+                        <div class="report-results" id="reportResults">
+                            <!-- Report results will be displayed here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Notification Toast -->
+    <div id="notification" class="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationText">Notification</span>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/attendance.js"></script>
+</body>
+</html>
